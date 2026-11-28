@@ -2,6 +2,25 @@
 
 A comprehensive, self-study curriculum for becoming a production-grade AI Engineer / Forward Deployed Engineer (FDE). Covers Python, APIs, ML fundamentals, LLM integration, agents, RAG, vector search, evaluation, observability, infrastructure, and model serving — with practical projects and interview questions for every topic.
 
+This README is the curriculum outline (topics, projects, and interview questions to know). For **real, runnable, hands-on guides** — actual code, Dockerfiles, Kubernetes YAML, SQL, and worked project solutions for every single topic below — see the full practical guides in [`docs/`](docs/):
+
+| # | Guide | What's inside |
+|---|---|---|
+| 1 | [Python](docs/01-python.md) | Async, concurrency, GIL, NumPy/Pandas, testing — with runnable code |
+| 2 | [FastAPI](docs/02-fastapi.md) | Streaming/SSE/WebSockets, auth, rate limiting — full API examples |
+| 3 | [ML — PyTorch & Hugging Face](docs/03-ml-pytorch-huggingface.md) | Backprop, transformers, LoRA fine-tuning, quantization code |
+| 4 | [LLM APIs — OpenAI/Anthropic/Gemini](docs/04-llm-apis.md) | Provider-agnostic client, streaming, fallback, structured output |
+| 5 | [Agent Frameworks — OpenAI Agents SDK & LangGraph](docs/05-agent-frameworks.md) | ReAct, StateGraph, human-in-the-loop, multi-agent code |
+| 6 | [RAG — LlamaIndex & Haystack](docs/06-rag.md) | Chunking strategies, hybrid search, reranking, real pipelines |
+| 7 | [Vector Search — Qdrant & pgvector](docs/07-vector-search.md) | HNSW internals, filtering, benchmarks, SQL + Python code |
+| 8 | [Evaluation — Ragas/DeepEval](docs/08-evaluation.md) | Retrieval metrics from scratch, golden datasets, CI gates |
+| 9 | [Observability — Langfuse & OpenTelemetry](docs/09-observability.md) | Tracing, cost tracking, dashboards, runbooks |
+| 10 | [Infrastructure — Docker & Kubernetes](docs/10-infrastructure.md) | Dockerfiles, HPA, GPU scheduling, health checks |
+| 11 | [Model Serving — vLLM & NVIDIA Triton](docs/11-model-serving.md) | PagedAttention, benchmarking, quantization commands |
+| 12 | [Production Architecture — Capstone](docs/12-production-architecture.md) | Full enterprise RAG assistant skeleton tying everything together |
+
+Each guide follows the same structure: **Fundamentals → Architecture → Implementation (worked code) → Performance → Production → Trade-offs → Practical Projects (fully solved) → Interview Q&A (real answers)**.
+
 ## Table of Contents
 
 - [How to study each technology](#how-to-study-each-technology)
