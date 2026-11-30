@@ -18,6 +18,7 @@ This README is the curriculum outline (topics, projects, and interview questions
 | 10 | [Infrastructure — Docker & Kubernetes](docs/10-infrastructure.md) | Dockerfiles, HPA, GPU scheduling, health checks |
 | 11 | [Model Serving — vLLM & NVIDIA Triton](docs/11-model-serving.md) | PagedAttention, benchmarking, quantization commands |
 | 12 | [Production Architecture — Capstone](docs/12-production-architecture.md) | Full enterprise RAG assistant skeleton tying everything together |
+| 13 | [Agent Reliability Platforms — LangSmith, Guardrails AI & Temporal](docs/13-agent-reliability-platforms.md) | Tracing/eval, structured output validation, durable execution — worked code |
 
 Each guide follows the same structure: **Fundamentals → Architecture → Implementation (worked code) → Performance → Production → Trade-offs → Practical Projects (fully solved) → Interview Q&A (real answers)**.
 
@@ -36,6 +37,7 @@ Each guide follows the same structure: **Fundamentals → Architecture → Imple
 - [10. Infrastructure — Docker and Kubernetes](#10-infrastructure--docker-and-kubernetes)
 - [11. Model Serving — vLLM and NVIDIA Triton](#11-model-serving--vllm-and-nvidia-triton)
 - [12. Production AI Architecture — Integration](#12-production-ai-architecture--integration)
+- [13. Agent Reliability Platforms — LangSmith, Guardrails AI and Temporal](#13-agent-reliability-platforms--langsmith-guardrails-ai-and-temporal)
 - [Final competency checklist](#final-competency-checklist)
 
 ---
@@ -986,6 +988,34 @@ Build an enterprise AI knowledge assistant with:
 - Cost analysis.
 - Deployment documentation.
 - Production-readiness checklist.
+
+---
+
+# 13. AGENT RELIABILITY PLATFORMS — LangSmith, Guardrails AI and Temporal
+
+### Learning objectives
+Close the three gaps a demo agent hits in production: you can't see what it did, its output isn't guaranteed to be well-formed, and a crash mid-task loses state. See the full guide: [`docs/13-agent-reliability-platforms.md`](docs/13-agent-reliability-platforms.md).
+
+### Core concepts
+- LangSmith: trace/dataset/evaluation model, zero-config LangChain/LangGraph instrumentation
+- Guardrails AI: declared output validators, schema enforcement, PII/toxicity checks, re-ask on failure
+- Temporal: workflows vs activities, durable event history, retry policies, human-in-the-loop signals
+- How these three combine with LangGraph (orchestration), DeepEval (eval/CI gates) and OpenTelemetry (cross-stack correlation)
+
+### Practical projects
+1. Instrument an agent with LangSmith and identify its slowest/costliest span.
+2. Build a golden dataset and compare two prompt versions via offline evaluation.
+3. Add Guardrails schema validation with automatic re-ask to an agent's JSON output.
+4. Add a PII-detection validator and verify it masks a leaked value.
+5. Convert a linear agent script into a resumable Temporal workflow.
+6. Add a human-in-the-loop approval step using a Temporal signal.
+
+### Interview questions to know
+- LangSmith vs Langfuse — when do you pick one over the other?
+- How does Guardrails AI enforce structure, and what happens on validation failure?
+- Why use Temporal instead of a retry decorator or a task queue?
+- Which of the three would you add first to a production agent, and why?
+- What failure mode is specific to the Guardrails re-ask pattern, and how do you guard against it?
 
 ---
 
